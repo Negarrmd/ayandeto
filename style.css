@@ -1,0 +1,187 @@
+:root{
+  --blue:#0f72e5;
+  --accent:#ff8c42;
+  --muted:#6b8a99;
+  --card:#ffffff;
+  --bg:#f3fbff;
+  --radius:12px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;padding:0;font-family: Vazirmatn, system-ui, -apple-system, "Segoe UI", Roboto, Arial;direction:rtl;background:linear-gradient(180deg,var(--bg),#ffffff);color:#043047}
+a{color:var(--blue);text-decoration:none}
+
+/* header */
+.site-header{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;background:#fff;box-shadow:0 2px 10px rgba(6,30,80,0.06);position:sticky;top:0;z-index:40}
+.brand{font-weight:800;color:var(--blue);font-size:20px}
+.main-nav{display:flex;align-items:center;gap:14px}
+.nav-link{font-weight:600;color:#073146}
+.nav-link:hover{color:var(--accent)}
+.btn{border:0;padding:8px 14px;border-radius:10px;cursor:pointer;font-weight:700}
+.primary{background:var(--blue);color:#fff}
+.secondary{background:#f6fbff;border:1px solid rgba(6,30,80,0.06);color:var(--blue)}
+
+
+.hero {
+  position: relative;
+  width: 100%;
+  max-height: 700px; /* ارتفاع بیشتر برای نشان دادن کل تصویر */
+  overflow: hidden;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* نمایش کل تصویر بدون برش */
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.35); /* لایه نیمه شفاف */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-box {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.15); /* باکس نیمه شفاف */
+  padding: 20px 40px;
+  border-radius: 12px;
+}
+
+.hero-message {
+  color: #fff; /* متن سفید */
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.start-btn {
+  padding: 12px 28px;
+  font-size: 1.1rem;
+  color: #fff;
+  background-color: #007bff;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+
+.motivational-grid {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin: 30px 0;
+}
+
+.motivation-item {
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.motivational-img {
+  width: 260px;
+  height: 180px;       /* ✅ همه هم اندازه */
+  object-fit: cover;   /* ✅ هم‌راستا */
+  border-radius: 10px;
+  display: block;
+}
+
+.motivation-text {
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #063a73;
+  text-align: center;
+  line-height: 1.6;
+}
+
+#countryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* سه ستون */
+  grid-template-rows: repeat(2, auto); /* دو ردیف */
+  gap: 25px; /* فاصله بین کارت‌ها */
+  justify-items: center; /* وسط چین کردن کارت‌ها */
+  margin: 30px auto;
+  max-width: 900px; /* عرض کل grid */
+}
+
+#countryGrid .country-card {
+  width: 250px; /* بزرگتر کردن کارت کشور */
+  text-align: center;
+  padding: 15px;
+  border-radius: 12px;
+  background-color: #f8faff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+#countryGrid .country-card .flag {
+  font-size: 80px; /* بزرگتر کردن پرچم */
+  margin-bottom: 10px;
+}
+
+#countryGrid .country-card h3 {
+  font-size: 22px; /* بزرگتر کردن اسم کشور */
+  margin: 8px 0 5px;
+}
+
+#countryGrid .country-card .muted {
+  font-size: 16px; /* توضیح کوتاه */
+  color: #555;
+}
+
+
+/* tester */
+.tester{padding:30px 6%}
+.card{max-width:980px;margin:0 auto;background:var(--card);padding:20px;border-radius:14px;box-shadow:0 18px 42px rgba(6,40,80,0.06)}
+.question{text-align:center;margin-bottom:20px}
+.options{display:flex;justify-content:center;gap:12px}
+.option-label{display:flex;align-items:center;gap:6px;background:#e6f3ff;padding:6px 10px;border-radius:8px}
+.controls{margin-top:50px;text-align:center}
+
+/* footer */
+.site-footer{padding:18px;text-align:center;color:#637a8a;margin-top:28px;background:linear-gradient(180deg,#f6fbff,#ffffff)}
+
+/* responsive */
+@media (max-width:920px){ 
+  .motivation-grid{flex-direction:column} 
+  .country-grid{grid-template-columns:repeat(2,1fr)} 
+}
+@media (max-width:520px){ 
+  .country-grid{grid-template-columns:1fr} 
+}
+#result {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+  text-align: center;
+  font-size: 18px;
+  background-color: #f0f8ff;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+#popularCountriesTitle {
+  text-align: center;    /* وسط‌چین کردن متن */
+  font-size: 28px;       /* اندازه متن */
+  font-weight: bold;     /* پررنگ */
+  margin-top: 40px;      /* فاصله از بالا */
+  margin-bottom: 20px;   /* فاصله از پایین */
+  color: #222;           /* رنگ متن */
+}
+.footer {
+  width: 100%;
+  text-align: center;
+  padding: 15px 0;
+  background-color: #f5f5f5; /* رنگ زمینه فوتر */
+  position: fixed; /* همیشه پایین صفحه */
+  bottom: 0;
+  left: 0;
+  font-size: 0.9rem;
+  color: #333;
+}
